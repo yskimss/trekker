@@ -1,4 +1,4 @@
-# trekker.py - Pythonista 3용 트래킹 + 고도/상승 동적 전환 + GPX 배지 클릭 이동 + 기록 시 진행방향 자동회전 + 나침반/십자선 2초 표시 + 거리 척도 + GPX 고도 프로파일 + 기록 중 5초 간격 진행방향 회전 + 회전 방향 보정 + GPS 노이즈 제거/곡선 보정 + 상단 방위 바 + 상단 UI 높이 축소 + 고도 그래프 위치 점 + 방위 바 갱신 안정화 + 십자선 이동 시 표시/굵게 + 기본 지도 Topo(온라인) + 고도 상세 패널 + 기록 중 30초 생존 신호음 + HTTP 서버 오류 방어 + 지도 캐시 개선/오프라인 미리받기 + 클립보드 삭제 & 2초 숨김 & 툴팁 1.5배 띄우기 + 날씨 조회 안정화/날씨 로그 + 방위 바 양끝 흐림 + 풍향/풍속 표시 및 상세 정보창 + 날씨 1분 갱신 + 잠금 중 기록/진행방향만 수행 + 지도 터치 십자선/잠금 중 절전 + 종료 시 지도 회전/원형 나침반 없음 + 기록 중 경량 모드(진행 방향 외 갱신 지연) + 빠른 회전 시 다운 방지 + 잠금 중 부채꼴 방향 UI 숨김 + GPX 따라가기 시뮬레이션(배속) + 상단 메뉴 '저장' 제거 + 시뮬레이션 중 거리·시간 표시 + 초기화 시 시뮬레이션 거리·시간 초기화 + 시뮬/기록 동시 실행 방지 + 토스트 잘림 수정, 시뮬 나침반=진행방향 위로 + 시뮬 나침반 해제 시 지도 방향 유지 + 시뮬 중 나침반 배율 유지 + 시뮬 중 상단 고도70:GPX명30 비율 + 풍향 화살표 풍속별 색상 + 좌표 아래 주소 표시 + 시뮬/나침반 회전 다운 방지 + 시뮬 속도 표시, 초기화 시 기록 경로 삭제 + 시뮬 종료 시 종료 위치 유지 + Esri 위성 지도에서 원형 나침반 흰색 + 터치 시에만 주소 5초 표시 + 시뮬 중 로드/초기화 비활성화 + 시뮬 속도 '-' 표시 + 시뮬 시작/종료 메세지 삭제 + 시뮬 중 고도 상세창 그래프에 시뮬 위치 점 표시 + 고도/날씨 상세창 반투명 + 상세창 농도 상향 + 시뮬 시작/종료 알림음 + 기록 경로 선 자홍색+흰 테두리 + 고도 상세창에 작은 고도 위치 점 표시 + 시뮬 역방향/위치 점프 + 십자선 위치부터 시뮬 시작 메뉴 + 시뮬 메뉴 구분선 + 잠금 중 위치 반영 5초 간격 + 종료·저장 결과를 상태 줄에 3초 표시 + 알림(토스트) 제거, 모든 메시지를 상태 줄에 3초 표시 + 시뮬 중 고도 상세창은 시뮬 위치만 표시 + 지도 서버 재접속·타일 자동 재요청 + 시뮬 중 화면 슬립 방지 + 지도 서버 재시작 안정화(NameError 수정) + 설정 파일(trek_config.json)을 trekker.py와 같은 폴더에서 읽음 + VWorld 키 읽기 보강·오류 표시 + 지도 선택 메뉴를 오른쪽 아이콘과 겹치지 않게 이동, 설정 파일 없음 안내 삭제 + 국토부 위성 원형 나침반 흰색, 지도 선택 목록 잘림 수정 + VWorld 없을 때 지도 선택 목록 정렬 원복 + 지도 이동·회전 시 지도 선택 창 닫기 + 에러 외 로그 기록 안 함 + 시뮬·기록 중 고도 상세 간략 보기(이름 자리에 현재 고도·남은 거리, 경사·다음 정상 강조, 높이 2/3, 지도 선택 앞으로) + Apache 2.0 라이선스·법적 제한 안내 추가 + 파일 상단에 VWorld 키 설정 방법 안내 + 종료·저장 시 다운 대응 + 비정상 종료(ui.delay 람다) 수정 + 날씨 상세창을 항상 최상위로 (v4.87)
+# trekker.py - Pythonista 3용 트래킹 + 고도/상승 동적 전환 + GPX 배지 클릭 이동 + 기록 시 진행방향 자동회전 + 나침반/십자선 2초 표시 + 거리 척도 + GPX 고도 프로파일 + 기록 중 5초 간격 진행방향 회전 + 회전 방향 보정 + GPS 노이즈 제거/곡선 보정 + 상단 방위 바 + 상단 UI 높이 축소 + 고도 그래프 위치 점 + 방위 바 갱신 안정화 + 십자선 이동 시 표시/굵게 + 기본 지도 Topo(온라인) + 고도 상세 패널 + 기록 중 30초 생존 신호음 + HTTP 서버 오류 방어 + 지도 캐시 개선/오프라인 미리받기 + 클립보드 삭제 & 2초 숨김 & 툴팁 1.5배 띄우기 + 날씨 조회 안정화/날씨 로그 + 방위 바 양끝 흐림 + 풍향/풍속 표시 및 상세 정보창 + 날씨 1분 갱신 + 잠금 중 기록/진행방향만 수행 + 지도 터치 십자선/잠금 중 절전 + 종료 시 지도 회전/원형 나침반 없음 + 기록 중 경량 모드(진행 방향 외 갱신 지연) + 빠른 회전 시 다운 방지 + 잠금 중 부채꼴 방향 UI 숨김 + GPX 따라가기 시뮬레이션(배속) + 상단 메뉴 '저장' 제거 + 시뮬레이션 중 거리·시간 표시 + 초기화 시 시뮬레이션 거리·시간 초기화 + 시뮬/기록 동시 실행 방지 + 토스트 잘림 수정, 시뮬 나침반=진행방향 위로 + 시뮬 나침반 해제 시 지도 방향 유지 + 시뮬 중 나침반 배율 유지 + 시뮬 중 상단 고도70:GPX명30 비율 + 풍향 화살표 풍속별 색상 + 좌표 아래 주소 표시 + 시뮬/나침반 회전 다운 방지 + 시뮬 속도 표시, 초기화 시 기록 경로 삭제 + 시뮬 종료 시 종료 위치 유지 + Esri 위성 지도에서 원형 나침반 흰색 + 터치 시에만 주소 5초 표시 + 시뮬 중 로드/초기화 비활성화 + 시뮬 속도 '-' 표시 + 시뮬 시작/종료 메세지 삭제 + 시뮬 중 고도 상세창 그래프에 시뮬 위치 점 표시 + 고도/날씨 상세창 반투명 + 상세창 농도 상향 + 시뮬 시작/종료 알림음 + 기록 경로 선 자홍색+흰 테두리 + 고도 상세창에 작은 고도 위치 점 표시 + 시뮬 역방향/위치 점프 + 십자선 위치부터 시뮬 시작 메뉴 + 시뮬 메뉴 구분선 + 잠금 중 위치 반영 5초 간격 + 종료·저장 결과를 상태 줄에 3초 표시 + 알림(토스트) 제거, 모든 메시지를 상태 줄에 3초 표시 + 시뮬 중 고도 상세창은 시뮬 위치만 표시 + 지도 서버 재접속·타일 자동 재요청 + 시뮬 중 화면 슬립 방지 + 지도 서버 재시작 안정화(NameError 수정) + 설정 파일(trek_config.json)을 trekker.py와 같은 폴더에서 읽음 + VWorld 키 읽기 보강·오류 표시 + 지도 선택 메뉴를 오른쪽 아이콘과 겹치지 않게 이동, 설정 파일 없음 안내 삭제 + 국토부 위성 원형 나침반 흰색, 지도 선택 목록 잘림 수정 + VWorld 없을 때 지도 선택 목록 정렬 원복 + 지도 이동·회전 시 지도 선택 창 닫기 + 에러 외 로그 기록 안 함 + 시뮬·기록 중 고도 상세 간략 보기(이름 자리에 현재 고도·남은 거리, 경사·다음 정상 강조, 높이 2/3, 지도 선택 앞으로) + Apache 2.0 라이선스·법적 제한 안내 추가 + 파일 상단에 VWorld 키 설정 방법 안내 + 종료·저장 시 다운 대응 + 비정상 종료(ui.delay 람다) 수정 + 날씨 상세창을 항상 최상위로 + 고도 상세창 보기(간략/전체)를 닫을 때까지 유지 + Topo(오프라인)→Topo(온오프), 지도 선택 목록 아이콘과 겹침 방지 + 간략 고도 상세 표시 줄 강조, 고도 상세창 열 때 지도 종류 메뉴 닫기 + HTTP 오류 기록 방식 변경(비정상 종료 수정) + 잠금 시 간략 고도 상세보기 닫기 + 메뉴 '초기화'→'리셋', 설정 버튼(VWorld 키·경로이탈 기준) 추가 + 간략 고도 상세보기가 있을 때 내 위치를 패널 아래 빈 영역에 유지 + 간략 고도 상세보기 중 십자선·좌표를 진행 위치에 맞춤 + 시뮬 간략 보기 좌표 상자 위치 수정, 십자선 중심 지도 회전 + 설정 아이콘을 종료·저장 오른쪽 하단으로 이동·확대 + 설정 입력창 글자 크기 통일·입력칸 테두리 + 경로 기록 중 가벼운 모드(잠금 모드와 같이 부가 기능 정지, 지도 회전만 유지) + 지도 위치 검색(인터넷) 아이콘 추가 + 검색 아이콘을 설정 아이콘과 같은 높이·색(파란색)으로 조정 (v5.02)
 # SPDX-License-Identifier: Apache-2.0
 #
 # Copyright 2026 Yoseopkim
@@ -167,6 +167,15 @@ def find_vworld_key(cfg):
 
 CONFIG = load_config()
 VWORLD_KEY = find_vworld_key(CONFIG)
+
+def _cfg_float(name, default, lo, hi):
+    try:
+        v = float(CONFIG.get(name, default))
+        return v if lo <= v <= hi else default
+    except Exception:
+        return default
+
+DEVIATION_M = _cfg_float('deviation_m', 20.0, 1.0, 1000.0)      # 경로 이탈 기준(m): GPX 경로에서 이보다 멀어지면 경고 (기본 20)
 
 try:
     MAG_DECLINATION = float(CONFIG.get('declination', -8.0))
@@ -393,6 +402,8 @@ MAP_HTML = """<!DOCTYPE html><html><head>
     border: 1px solid rgba(255,255,255,0.15);
   }
   #layer-box.show { display: flex; }
+  #layer-box.tight { margin-top: 2px; padding: 5px; gap: 3px; }       /* 오른쪽 난이도 아이콘과 겹칠 때 간격을 줄임 */
+  #layer-box.tight .layer-btn { padding: 7px 12px; }
   body.has-vworld #layer-box { margin-right: 56px; }   /* VWorld 지도가 있어 목록이 길 때만 오른쪽 아이콘 열과 겹치지 않게 안쪽으로 */
   .layer-btn {
     background: #3a3a3c; color: white; border: none; padding: 10px 14px;
@@ -487,7 +498,7 @@ MAP_HTML = """<!DOCTYPE html><html><head>
 
   /* 화면 중앙 투명 나침반 오버레이 (사이즈 4/5로 축소: 256px) */
   #screen-compass-overlay {
-    position: absolute; top: 50%; left: 50%; width: 256px; height: 256px;
+    position: absolute; top: calc(50% + var(--cy-off, 0px)); left: 50%; width: 256px; height: 256px;
     transform: translate(-50%, -50%); pointer-events: none; z-index: 999;
     opacity: 0; transition: opacity 0.3s ease;
   }
@@ -503,7 +514,7 @@ MAP_HTML = """<!DOCTYPE html><html><head>
 
   /* 화면 중앙 십자선 + 세련된 고가시성 좌표 툴팁 (기존 대비 1.5배 더 띄움: 57px) */
   #center-cross {
-    position: absolute; top: 50%; left: 50%; width: 64px; height: 64px;
+    position: absolute; top: calc(50% + var(--cy-off, 0px)); left: 50%; width: 64px; height: 64px;
     transform: translate(-50%, -50%); pointer-events: none; z-index: 999;
     opacity: 0; transition: opacity 0.3s ease;
   }
@@ -563,9 +574,10 @@ MAP_HTML = """<!DOCTYPE html><html><head>
   #elev-detail.compact #ed-title .ed-stat .k { font-size: 9px; }
   #elev-detail.compact #ed-title .ed-stat .v { font-size: 14px; color: #ffffff; }
   #elev-detail.compact #ed-close { width: 26px; height: 26px; border-radius: 13px; font-size: 13px; }
-  #elev-detail.compact #ed-readout { display: flex; align-items: baseline; gap: 10px; font-size: 14px; font-weight: 700;
-    padding: 2px 10px 0; min-height: 24px; white-space: nowrap; overflow: hidden; }
-  #elev-detail.compact #ed-readout .g { font-size: 19px; font-weight: 800; }
+  #elev-detail.compact #ed-readout { display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 800; color: #ffffff;
+    margin: 3px 8px 0; padding: 3px 8px; min-height: 24px; white-space: nowrap; overflow: hidden;
+    background: rgba(10,132,255,0.24); border-radius: 7px; }     /* 경사·다음 정상/저점 줄 전체를 강조 */
+  #elev-detail.compact #ed-readout .g { font-size: 20px; font-weight: 900; }
   #elev-detail.compact #ed-chart { flex: 1 1 0; min-height: 36px; height: auto; margin: 0 6px 3px; overflow: hidden; touch-action: auto; }
   body.ed-compact #layer-container { z-index: 100001; }    /* 간략 보기 중에도 지도 선택 창이 앞에 보이게 */
   #ed-head { display: flex; align-items: center; padding: 8px 8px 4px 12px; flex: 0 0 auto; }
@@ -708,7 +720,7 @@ MAP_HTML = """<!DOCTYPE html><html><head>
   </div>
   <div id="layer-box">
     <button class="layer-btn active" id="btn-opentopo-online" ontouchend="switchLayer('opentopo_online', 'Topo (온라인)', this, event)" onclick="switchLayer('opentopo_online', 'Topo (온라인)', this, event)"><span>Topo (온라인)</span><span class="badge">온라인</span></button>
-    <button class="layer-btn" id="btn-opentopo" ontouchend="switchLayer('opentopo', 'Topo (오프라인)', this, event)" onclick="switchLayer('opentopo', 'Topo (오프라인)', this, event)"><span>Topo (오프라인)</span><span class="badge" style="background:#30d158;">오프라인</span></button>
+    <button class="layer-btn" id="btn-opentopo" ontouchend="switchLayer('opentopo', 'Topo (온오프)', this, event)" onclick="switchLayer('opentopo', 'Topo (온오프)', this, event)"><span>Topo (온오프)</span><span class="badge" style="background:#30d158;">온오프</span></button>
     <button class="layer-btn" id="btn-esri" ontouchend="switchLayer('esri', 'Esri (위성)', this, event)" onclick="switchLayer('esri', 'Esri (위성)', this, event)"><span>Esri (위성)</span><span class="badge">온라인</span></button>
     <button class="layer-btn" id="btn-cyclosm" ontouchend="switchLayer('cyclosm', 'CyclOSM (등산)', this, event)" onclick="switchLayer('cyclosm', 'CyclOSM (등산)', this, event)"><span>CyclOSM (등산)</span><span class="badge">온라인</span></button>
     __VWORLD_BUTTONS__
@@ -793,7 +805,24 @@ var proxyBase = 'http://127.0.0.1:' + PORT + '/proxy/';
 var vworldKey = '__VWORLD_KEY__';
 
 var tileErrCount = 0, tileRetryDelay = 6000, tileRetryTimer = null, lastBearingAt = 0;
-try { var _sb = map.setBearing; if (_sb) map.setBearing = function() { lastBearingAt = Date.now(); return _sb.apply(this, arguments); }; } catch (e) {}
+try {
+  var _sb = map.setBearing;
+  if (_sb) map.setBearing = function() {
+    lastBearingAt = Date.now();
+    // 간략 고도 상세보기 중 따라가기: 지도 중앙이 아니라 십자선(내 위치)을 중심으로 회전하도록, 회전 뒤 그 지점을 제자리로 되돌림
+    var off = 0, X = null;
+    try { off = crossOffsetY(); if (off > 0) X = crossLatLng(); } catch (e) { off = 0; X = null; }
+    var r = _sb.apply(this, arguments);
+    if (X) {
+      try {
+        var sz = map.getSize(), cp = map.latLngToContainerPoint(X);
+        var c = L.point(sz.x / 2, sz.y / 2), D = L.point(sz.x / 2, sz.y / 2 + off);
+        map.setView(map.containerPointToLatLng(c.add(cp).subtract(D)), map.getZoom(), {animate: false});
+      } catch (e) {}
+    }
+    return r;
+  };
+} catch (e) {}
 function retryTiles() {                 // 현재 지도 타일을 모두 다시 요청 (저장된 타일은 즉시, 나머지는 서버에서 다시 받음)
   if (isRecording || simOn) return;      // 기록·시뮬레이션 중(지도 자동 회전 중)에는 부하가 커서 하지 않음
   if (Date.now() - lastBearingAt < 8000) { tileErrCount++; scheduleTileRetry(); return; }   // 지도를 막 회전했으면 잠시 뒤에
@@ -817,7 +846,7 @@ function tl(path, maxZoom) {
   return lyr;
 }
 var layers = {
-  'opentopo': tl('opentopo/{z}/{x}/{y}.png?mode=cache', 17),
+  'opentopo': tl('opentopo/{z}/{x}/{y}.png?mode=auto', 17),
   'opentopo_online': tl('opentopo/{z}/{x}/{y}.png', 17),
   'esri': tl('esri/{z}/{x}/{y}.jpg', 19),
   'cyclosm': tl('cyclosm/{z}/{x}/{y}.png', 20)
@@ -837,9 +866,18 @@ L.DomEvent.disableClickPropagation(document.getElementById('layer-container'));
 L.DomEvent.disableScrollPropagation(document.getElementById('layer-container'));
 L.DomEvent.disableClickPropagation(document.getElementById('bottom-right-controls'));
 
+function fitLayerBox() {                   // 지도 선택 목록 아래쪽이 오른쪽 난이도 아이콘과 겹치면 간격을 줄여 아이콘 위로 띄움
+  var box = document.getElementById('layer-box'), w = document.getElementById('diff-wrap'), d = document.getElementById('diff-btn');
+  if (!box) return;
+  box.classList.remove('tight');
+  if (!box.classList.contains('show') || !w || !d || !w.classList.contains('show')) return;
+  var ib = d.getBoundingClientRect(), bb = box.getBoundingClientRect();
+  if (bb.bottom > ib.top - 8 && bb.right > ib.left) box.classList.add('tight');
+}
 function toggleLayerBox(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   document.getElementById('layer-box').classList.toggle('show');
+  fitLayerBox();
 }
 // 손가락으로 지도를 움직이거나(한 손가락 이동) 회전·확대(두 손가락)하면 열려 있는 지도 선택 창을 닫음
 function closeLayerBox() {
@@ -854,11 +892,22 @@ document.getElementById('map').addEventListener('touchmove', function(e) {
 var lastLat = 0, lastLon = 0;
 var lastTouchTime = 0;
 
+var searchMarker = null, searchHold = false;
+function goToPlace(lat, lon, name) {          // 위치 검색 결과로 이동 (내 위치 버튼을 누르기 전까지 자동 따라가기는 잠시 멈춤)
+  searchHold = true;
+  simFollow = false;
+  try { if (searchMarker) map.removeLayer(searchMarker); } catch (e) {}
+  searchMarker = L.circleMarker([lat, lon], {radius: 9, color: '#ffffff', weight: 3, fillColor: '#ff9f0a', fillOpacity: 1}).addTo(map);
+  try { if (name) searchMarker.bindTooltip(name, {permanent: true, direction: 'top', offset: [0, -10]}); } catch (e) {}
+  map.setView([lat, lon], Math.max(map.getZoom(), 17), {animate: false});
+  syncCrossOffset();
+}
 function onLocBtnClick(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   var now = Date.now();
   if (now - lastTouchTime < 300) return;
   lastTouchTime = now;
+  searchHold = false;
   if (simOn) simFollow = true;
 
   if (lastLat && lastLon) {
@@ -981,6 +1030,7 @@ function removeCone() {
 
 function setHeadingMode(on) {
   headingMode = on;
+  if (on) searchHold = false;
   var btn = document.getElementById('compass-btn');
   if (on) {
     btn.classList.add('active');
@@ -1192,7 +1242,7 @@ function fetchAddress() {
   var gap = Date.now() - addrLastTs;
   var minGap = simOn ? 10000 : (tapAddrMode ? 1000 : 3000);
   if (gap < minGap) { scheduleAddress(minGap - gap + 50); return; }
-  var c = map.getCenter();
+  var c = crossLatLng();
   addrBusy = true;
   addrLastTs = Date.now();
   fetch('http://127.0.0.1:' + PORT + '/addr?lat=' + c.lat.toFixed(6) + '&lon=' + c.lng.toFixed(6) + '&_=' + Date.now())
@@ -1200,7 +1250,7 @@ function fetchAddress() {
     .then(function(d) {
       addrBusy = false;
       if (d && d.ok && d.addr) {
-        if (map.distance(map.getCenter(), c) <= 25) {
+        if (map.distance(crossLatLng(), c) <= 25) {
           box.innerText = d.addr;
           box.classList.add('show');
           addrLat = c.lat; addrLng = c.lng;
@@ -1213,7 +1263,7 @@ function fetchAddress() {
 }
 
 function updateCenterCoordDisplay() {
-  var c = map.getCenter();
+  var c = crossLatLng();
   onCenterMovedForAddr(c);
   var latEl = document.getElementById('ct-lat');
   var lonEl = document.getElementById('ct-lon');
@@ -1329,7 +1379,7 @@ map.on('moveend', function() {
   if (centerFetchTimer) clearTimeout(centerFetchTimer);
   centerFetchTimer = setTimeout(function() {
     if (simOn) return;               // 시뮬레이션 중에는 중심 고도 조회 생략 (매초 네트워크 요청 방지)
-    var c = map.getCenter();
+    var c = crossLatLng();
     try {
       fetch('http://127.0.0.1:' + PORT + '/center_move?lat=' + c.lat.toFixed(6) + '&lon=' + c.lng.toFixed(6) + '&_=' + Date.now()).catch(function(){});
     } catch(err){}
@@ -1375,7 +1425,7 @@ var animCurrentLat = 0, animCurrentLon = 0;
 var isAnimating = false;
 
 var simOn = false, simFollow = false;
-var simFrac = null, edTouched = false, curFrac = null, recFrac = null;     // 시뮬레이션 진행 비율(0~1), 고도 상세 그래프를 손으로 짚었는지
+var simFrac = null, edTouched = false, curFrac = null, recFrac = null, edCompactMode = false;     // 시뮬레이션 진행 비율(0~1), 고도 상세 그래프를 손으로 짚었는지
 function setSimMode(on, lat, lon) {
   simOn = !!on;
   simFollow = !!on;
@@ -1393,16 +1443,61 @@ function setSimMode(on, lat, lon) {
     map.setView([lat, lon], Math.max(map.getZoom(), 16), {animate: false});
   }
 }
-map.on('dragstart', function() { simFollow = false; });
+map.on('dragstart', function() { simFollow = false; syncCrossOffset(); });
+// 간략 고도 상세보기가 열려 있으면 내 위치를 지도 중앙이 아니라 '패널 아래 빈 영역의 가운데'에 두도록 보정 (닫으면 이전처럼 중앙)
+function followOffsetY() {
+  var p = document.getElementById('elev-detail');
+  if (!p || !p.classList.contains('show') || !p.classList.contains('compact')) return 0;
+  var mb = map.getContainer().getBoundingClientRect(), pb = p.getBoundingClientRect();
+  var top = pb.bottom - mb.top, H = mb.height;
+  if (!(H > 0) || top <= 0 || top >= H) return 0;
+  return Math.max(0, (top + H) / 2 - H / 2);          // 위치가 중앙보다 아래로 내려갈 픽셀 수
+}
+function followLatLng(lat, lon) {
+  var ll = L.latLng(lat, lon), off = followOffsetY();
+  if (!off) return ll;
+  try {
+    var cp = map.latLngToContainerPoint(ll);
+    return map.containerPointToLatLng(L.point(cp.x, cp.y - off));    // 이 지점이 화면 중앙에 오면 내 위치는 off만큼 아래에 보임
+  } catch (e) { return ll; }
+}
+// 따라가는 중(진행 방향 자동 회전·시뮬레이션)에 간략 고도 상세보기가 있으면 십자선·좌표·주소 기준점을 지도 중앙이 아니라 내 위치(진행 위치)에 둠
+function crossOffsetY() {
+  if (!(headingMode || (simOn && simFollow))) return 0;
+  return followOffsetY();
+}
+function crossLatLng() {                    // 십자선이 가리키는 지점 (평소에는 지도 중심)
+  var off = crossOffsetY();
+  if (!off) return map.getCenter();
+  var sz = map.getSize();
+  return map.containerPointToLatLng(L.point(sz.x / 2, sz.y / 2 + off));
+}
+var lastCrossOff = 0;
+function syncCrossOffset() {
+  var off = Math.round(crossOffsetY());
+  if (off === lastCrossOff) return;
+  lastCrossOff = off;
+  document.documentElement.style.setProperty('--cy-off', off + 'px');
+  updateCenterCoordDisplay();
+  if (typeof updateElevCursor === 'function') updateElevCursor();
+}
+function refollow() {                      // 간략 보기가 열리거나 닫힐 때 바로 위치를 다시 맞춤
+  if (typeof lastLat !== 'number' || typeof lastLon !== 'number') return;
+  syncCrossOffset();
+  try {
+    if (!searchHold && (headingMode || (simOn && simFollow))) map.panTo(followLatLng(lastLat, lastLon), {animate: true, duration: 0.4});
+  } catch (e) {}
+}
 function simJump(lat, lon) {
   simFollow = true;
   animCurrentLat = lat; animCurrentLon = lon;
   animTargetLat = lat; animTargetLon = lon;
   try { me.setLatLng([lat, lon]); } catch (e) {}
-  map.setView([lat, lon], map.getZoom(), {animate: false});
+  map.setView(followLatLng(lat, lon), map.getZoom(), {animate: false});
 }
 
 function updateMap(lat, lon, pts, rec) {
+  syncCrossOffset();
   var wasRec = isRecording;
   isRecording = !!rec;
   if (wasRec !== isRecording) { recFrac = null; recLastS = null; recMiss = 0; applyEdMode(); }
@@ -1434,14 +1529,14 @@ function updateMap(lat, lon, pts, rec) {
     if (simC.distanceTo(L.latLng(lat, lon)) > 3000) {
       map.setView([lat, lon], Math.max(map.getZoom(), 16), {animate: false});
     } else {
-      map.panTo([lat, lon], {animate: true, duration: 0.5});
+      map.panTo(followLatLng(lat, lon), {animate: true, duration: 0.5});
     }
   }
 
   if (headingMode) {
     if (isRecording && hMarker) removeCone();
     else if (!isRecording && !hMarker) createCone();
-    map.panTo([lat, lon], {animate: true, duration: 0.5});
+    if (!searchHold) map.panTo(followLatLng(lat, lon), {animate: true, duration: 0.5});
   }
 }
 
@@ -1556,7 +1651,7 @@ function elevAt(d) {
 function findNearOnRoute() {
   if (gpxPts.length < 2 || !(gpxTotal > 0)) return null;
   var z = ensureProj();
-  var c = map.project(map.getCenter(), z);
+  var c = map.project(crossLatLng(), z);
   var TH = ELEV_NEAR_PX, best = Infinity, bi = -1, bu = 0;
   for (var i = 0; i < gpxPts.length - 1; i++) {
     var ax = projX[i], ay = projY[i], bx = projX[i + 1], by = projY[i + 1];
@@ -1742,13 +1837,16 @@ function openElevDetail() {
   if (!elevDetail) return;
   var p = document.getElementById('elev-detail');
   if (!p) return;
+  closeLayerBox();                          // 고도 상세창이 열리면 지도 종류 메뉴는 닫음
   p.classList.add('show');
-  p.classList.toggle('compact', edIsCompact());
+  edCompactMode = !!(simOn || isRecording);   // 열 때의 상태(시뮬레이션·기록 중이면 간략, 아니면 전체)로 고정
+  p.classList.toggle('compact', edCompactMode);
   if (isRecording) recFrac = computeRecFrac();
   syncEdBodyClass();
   edTouched = false;
   buildElevDetail();
   drawElevChart();
+  refollow();                               // 간략 보기면 내 위치를 패널 아래 빈 영역으로 내림
 }
 
 function closeElevDetail(e) {
@@ -1756,10 +1854,15 @@ function closeElevDetail(e) {
   var p = document.getElementById('elev-detail');
   if (p) p.classList.remove('show');
   syncEdBodyClass();
+  refollow();                               // 닫으면 이전처럼 내 위치를 지도 중앙으로
+}
+function closeCompactOnLock() {            // 잠금 버튼을 누르면 간략 고도 상세보기는 닫음 (전체 상세보기는 그대로)
+  var p = document.getElementById('elev-detail');
+  if (p && p.classList.contains('show') && p.classList.contains('compact')) closeElevDetail();
 }
 
 // ---- 시뮬레이션·경로 기록 중에는 진행에 필요한 정보만 담은 간략 보기 ----
-function edIsCompact() { return simOn || isRecording; }
+function edIsCompact() { return edCompactMode; }    // 창을 열 때 정해지며, 닫을 때까지 그대로 유지
 function edProgM() {                       // 현재 진행 위치(경로 시작에서의 거리 m), 없으면 null
   var d = elevDetail;
   if (!d || !d.prof || d.prof.length < 2) return null;
@@ -1772,13 +1875,12 @@ function syncEdBodyClass() {
   var p = document.getElementById('elev-detail');
   document.body.classList.toggle('ed-compact', !!(p && p.classList.contains('show') && p.classList.contains('compact')));
 }
-function applyEdMode() {
+function applyEdMode() {                   // 시뮬레이션·기록 상태가 바뀌어도 열려 있는 창의 보기(간략/전체)는 그대로 두고 위치 표시만 갱신
   var p = document.getElementById('elev-detail');
-  if (!p) return;
-  p.classList.toggle('compact', edIsCompact());
-  if (isRecording && p.classList.contains('show')) recFrac = computeRecFrac();
-  if (p.classList.contains('show') && elevDetail) { buildElevDetail(); drawElevChart(); }
-  syncEdBodyClass();
+  if (!p || !p.classList.contains('show') || !elevDetail) return;
+  if (isRecording) recFrac = computeRecFrac();
+  if (edIsCompact()) { buildElevDetail(); drawElevChart(); }
+  else { updateEdCur(); updateEdSim(); }
 }
 function refreshEdCompact() {              // 진행 위치가 바뀔 때마다 간략 보기를 새로 그림
   var p = document.getElementById('elev-detail');
@@ -1816,11 +1918,11 @@ function computeRecFrac() {                // 경로 기록 중 현재 위치가
   recLastS = gpxCum[bi] + bu * (gpxCum[bi + 1] - gpxCum[bi]);
   return recLastS / gpxTotal;
 }
-function updateRecProgress() {             // 간략 보기가 열려 있을 때만 계산 (평소에는 아무 일도 하지 않음)
+function updateRecProgress() {             // 고도 상세창이 열려 있을 때만 계산 (평소에는 아무 일도 하지 않음)
   var p = document.getElementById('elev-detail');
-  if (!p || !p.classList.contains('show') || !p.classList.contains('compact')) return;
+  if (!p || !p.classList.contains('show')) return;
   recFrac = computeRecFrac();
-  refreshEdCompact();
+  if (!refreshEdCompact()) { updateEdCur(); updateEdSim(); }
 }
 function nextExtreme(prof, m) {            // 앞으로 처음 만나는 정상(고점) 또는 저점 (20m 이상 오르내림)
   var n = prof.length, TH = 20, i = 0;
@@ -1989,7 +2091,7 @@ function updateEdCur() {
   if (!ln || !dt || !pn || !pn.classList.contains('show')) return;
   var g = edGeom, d = elevDetail;
   // 시뮬레이션 진행 중에는 십자선 위치 대신 시뮬 진행 위치(초록)만 표시
-  if (curFrac === null || edIsCompact() || !g || !d || !d.prof || d.prof.length < 2) {
+  if (curFrac === null || edIsCompact() || edProgM() !== null || !g || !d || !d.prof || d.prof.length < 2) {
     ln.setAttribute('visibility', 'hidden');
     dt.setAttribute('visibility', 'hidden');
     return;
@@ -2228,7 +2330,7 @@ function onWeatherClick(e) {
   var now = Date.now();
   if (now - lastWxTouch < 300) return;
   lastWxTouch = now;
-  var c = map.getCenter();
+  var c = crossLatLng();
   wxCenterMode = true;
   document.getElementById('weather-box').classList.add('pinned');
   fetchWeatherAt(c.lat, c.lng);
@@ -2750,7 +2852,7 @@ PREFETCH_LAYER_MAXZ = {'opentopo': 17, 'esri': 19, 'cyclosm': 20, 'vworld_base':
 TILE_AVG_KB = {'opentopo': 25, 'esri': 30, 'cyclosm': 20, 'vworld_base': 20, 'vworld_sat': 35}
 LAYER_NAMES = {'opentopo': 'Topo', 'esri': 'Esri 위성', 'cyclosm': 'CyclOSM',
                'vworld_base': '국토부 일반', 'vworld_sat': '국토부 위성'}
-NET_STATE = {'fail_until': 0.0}
+NET_STATE = {'fail_until': 0.0, 'online': True}      # online: 인터넷 연결 여부(점검 루프가 갱신)
 TILE_STATS = {'miss': 0}    # 네트워크 일시 실패로 빈/대체 타일을 보낸 횟수 (복구되면 지도 타일을 다시 요청)
 NET_SEM = threading.Semaphore(6)
 TILE_REQ_SEM = threading.BoundedSemaphore(12)   # 동시에 처리하는 타일 요청 수 (빠른 회전 때 요청 폭주 방지)
@@ -3059,6 +3161,8 @@ def plan_view_tiles(south, west, north, east, zoom, layer_id):
     return [t for t in tiles if t is not None], zr
 
 class MapHandler(http.server.BaseHTTPRequestHandler):
+    timeout = 30                    # 요청을 기다리며 쉬고 있는 연결은 30초 뒤 닫아 스레드가 계속 쌓이지 않게 함
+
     def log_message(self, *a):
         pass
 
@@ -3098,7 +3202,12 @@ class MapHandler(http.server.BaseHTTPRequestHandler):
                         mode = urllib.parse.parse_qs(u.query).get('mode', ['net'])[0]
                         if TILE_REQ_SEM.acquire(timeout=10):
                             try:
-                                data, ctype, cacheable = get_tile(layer_id, int(z), int(x), int(y), allow_net=(mode != 'cache'))
+                                allow = (mode != 'cache')
+                                if mode == 'auto':              # 온오프: 연결돼 있을 때만 내려받고, 아니면 저장된 타일만 사용
+                                    allow = bool(NET_STATE.get('online', True))
+                                    if not allow:
+                                        TILE_STATS['miss'] += 1     # 연결이 돌아오면 지도 타일을 다시 요청하도록 기록
+                                data, ctype, cacheable = get_tile(layer_id, int(z), int(x), int(y), allow_net=allow)
                             finally:
                                 TILE_REQ_SEM.release()
                         else:
@@ -3131,7 +3240,7 @@ class MapHandler(http.server.BaseHTTPRequestHandler):
                 try:
                     clat = float(q.get('lat', ['0'])[0])
                     clon = float(q.get('lon', ['0'])[0])
-                    if app_instance is not None and getattr(app_instance, 'is_locked', False):
+                    if app_instance is not None and app_instance.lite():
                         body = json.dumps({'ok': True, 'paused': True})      # 잠금 중에는 고도 조회 일시 정지
                     else:
                         ele = fetch_elevation(clat, clon)
@@ -3146,7 +3255,7 @@ class MapHandler(http.server.BaseHTTPRequestHandler):
                 try:
                     alat = float(q.get('lat', ['0'])[0])
                     alon = float(q.get('lon', ['0'])[0])
-                    if app_instance is not None and getattr(app_instance, 'is_locked', False):
+                    if app_instance is not None and app_instance.lite():
                         body = json.dumps({'ok': True, 'paused': True})          # 잠금 중에는 주소 조회 일시 정지
                     elif ADDR_SEM.acquire(blocking=False):
                         try:
@@ -3168,7 +3277,7 @@ class MapHandler(http.server.BaseHTTPRequestHandler):
                 q = urllib.parse.parse_qs(u.query)
                 try:
                     up_d = float(q.get('d', ['0'])[0])
-                    if app_instance is not None and not getattr(app_instance, 'is_locked', False):
+                    if app_instance is not None and not app_instance.lite():
                         app_instance.up_pending = up_d
                         if not getattr(app_instance, 'up_scheduled', False):
                             app_instance.up_scheduled = True
@@ -3228,10 +3337,20 @@ class SafeHTTPServer(http.server.ThreadingHTTPServer):
             pass
 
     def handle_error(self, request, client_address):
+        """요청 처리 중 오류 기록. traceback 모듈은 쓰지 않는다 (여러 스레드에서 호출될 때 비정상 종료(Segmentation fault)가 난 적이 있음).
+        접속이 끊기거나 소켓이 닫히는 정상적인 경우(OSError·ValueError)는 기록하지 않고, 그 밖의 오류만 종류·메시지·줄 번호를 기록한다."""
         try:
-            import traceback
-            last = traceback.format_exc().strip().splitlines()[-1]
-            dlog("HTTP 요청 처리 오류 %s: %s" % (client_address, last))
+            et, ev, tb = sys.exc_info()
+            if isinstance(ev, (OSError, ValueError)):
+                return
+            loc = ''
+            last = None
+            while tb is not None:                       # 가장 안쪽 줄 번호만 직접 찾음 (소스 파일을 읽지 않음)
+                last = tb
+                tb = tb.tb_next
+            if last is not None:
+                loc = ' (%s:%d)' % (os.path.basename(last.tb_frame.f_code.co_filename), last.tb_lineno)
+            dlog("HTTP error %s: %s: %s%s" % (client_address, getattr(et, '__name__', et), ev, loc))
         except Exception:
             pass
 
@@ -3792,6 +3911,348 @@ MENU_WX_LOG = '🌦 날씨 로그 보기'
 
 app_instance = None
 
+
+def make_search_icon(size=40, color='white', line_w=4.5):
+    """돋보기(원 + 손잡이) 아이콘을 직접 그려 이미지로 만든다. 선이 굵고 둥근 끝 모양, 색은 흰색."""
+    with ui.ImageContext(size, size) as ctx:
+        ui.set_color(color)
+        r = size * 0.30                              # 렌즈 반지름
+        cx = cy = size * 0.42                        # 렌즈 중심 (왼쪽 위쪽으로 치우치게)
+        ring = ui.Path.oval(cx - r, cy - r, 2 * r, 2 * r)
+        ring.line_width = line_w
+        ring.stroke()
+        a = math.pi / 4                              # 손잡이는 오른쪽 아래 45도 방향
+        handle = ui.Path()
+        handle.move_to(cx + (r + line_w * 0.3) * math.cos(a), cy + (r + line_w * 0.3) * math.sin(a))
+        handle.line_to(size * 0.92, size * 0.92)
+        handle.line_width = line_w
+        try:
+            handle.line_cap_style = ui.LINE_CAP_ROUND
+        except Exception:
+            pass
+        handle.stroke()
+        img = ctx.get_image()
+    try:
+        img = img.with_rendering_mode(ui.RENDERING_MODE_ORIGINAL)    # 버튼 색으로 덧칠되지 않고 그린 색(흰색) 그대로 보이게
+    except Exception:
+        pass
+    return img
+
+def _http_json(url, timeout=4):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Trekker/5 (Pythonista; hiking map)'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+def _parse_vworld_items(items, kind):
+    """VWorld 검색 결과(items)를 {title, parcel, zip, lat, lon} 목록으로 바꾼다. 항목 구조가 조금 달라도 읽을 수 있게 느슨하게 처리."""
+    out = []
+    for it in items or []:
+        try:
+            pt = it.get('point') or {}
+            lon, lat = float(pt.get('x')), float(pt.get('y'))
+            ad = it.get('address') if isinstance(it.get('address'), dict) else it
+            road = (ad.get('road') or '').strip()
+            parcel = (ad.get('parcel') or '').strip()
+            zipc = str(ad.get('zipcode') or '').strip()
+            bld = (ad.get('bldnm') or '').strip()
+            if kind == 'place':
+                title = (it.get('title') or '').strip() or road or parcel
+                sub = road or parcel
+            else:
+                title = road or parcel or (it.get('title') or '').strip()
+                if bld and bld not in title:
+                    title += ' (%s)' % bld
+                sub = parcel
+            if title:
+                out.append({'title': title, 'parcel': sub if sub != title else '', 'zip': zipc, 'lat': lat, 'lon': lon})
+        except Exception:
+            continue
+    return out
+
+def _parse_nominatim(data):
+    out = []
+    for it in data or []:
+        try:
+            lat, lon = float(it['lat']), float(it['lon'])
+            disp = (it.get('display_name') or '').strip()
+            name = (it.get('name') or '').strip() or (disp.split(',')[0].strip() if disp else '')
+            addr = it.get('address') or {}
+            out.append({'title': name or disp, 'parcel': disp, 'zip': str(addr.get('postcode') or ''), 'lat': lat, 'lon': lon})
+        except Exception:
+            continue
+    return out
+
+def search_places(query, limit=10):
+    """주소·건물·장소 이름으로 위치를 검색한다 (인터넷 사용). VWorld 키가 있으면 VWorld(도로명→지번→장소 순), 없거나 결과가 없으면 OpenStreetMap(Nominatim).
+    모든 요청이 네트워크 오류로 실패하면 RuntimeError, 결과가 없으면 빈 목록을 돌려준다."""
+    q = (query or '').strip()
+    out, seen, net_fail, tried = [], set(), 0, 0
+
+    def add(items):
+        for r in items:
+            k = (round(r['lat'], 5), round(r['lon'], 5), r['title'])
+            if k not in seen and len(out) < limit:
+                seen.add(k)
+                out.append(r)
+
+    if VWORLD_KEY:
+        for typ, cat in (('address', 'road'), ('address', 'parcel'), ('place', None)):
+            if len(out) >= limit:
+                break
+            params = {'service': 'search', 'request': 'search', 'version': '2.0', 'crs': 'EPSG:4326', 'size': str(limit), 'page': '1',
+                      'query': q, 'type': typ, 'format': 'json', 'errorformat': 'json', 'key': VWORLD_KEY}
+            if cat:
+                params['category'] = cat
+            tried += 1
+            try:
+                data = _http_json('https://api.vworld.kr/req/search?' + urllib.parse.urlencode(params))
+            except Exception:
+                net_fail += 1
+                break                       # 연결이 안 되면 같은 서비스로 더 시도하지 않음 (기다리는 시간을 줄임)
+            resp = data.get('response') or {}
+            if resp.get('status') == 'OK':
+                add(_parse_vworld_items((resp.get('result') or {}).get('items'), typ))
+    if not out:
+        params = {'format': 'jsonv2', 'q': q, 'limit': str(limit), 'accept-language': 'ko', 'addressdetails': '1'}
+        tried += 1
+        try:
+            add(_parse_nominatim(_http_json('https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(params))))
+        except Exception:
+            net_fail += 1
+    if not out and tried and net_fail >= tried:
+        raise RuntimeError('network')
+    return out
+
+
+class SearchSheet(ui.View):
+    """위치 검색 시트: 검색어를 넣어 인터넷으로 검색하고, 결과 목록에서 '선택'하면 그 위치를 돌려준다."""
+    FS = 20
+    ROW_H = 112
+
+    def __init__(self):
+        super().__init__()
+        self.name = '위치 검색'
+        self.background_color = 'white'
+        self.choice = None
+        self.results = []
+        self.box = ui.View(background_color='#f2f3f5', corner_radius=10, border_width=1.5, border_color='#8e8e93')
+        self.tf = ui.TextField(placeholder='주소·건물·장소 이름', font=('<System>', self.FS), text_color='black')
+        self.tf.bordered = False
+        self.tf.delegate = self
+        try:
+            self.tf.autocorrection_type = False
+            self.tf.spellchecking_type = False
+            self.tf.autocapitalization_type = ui.AUTOCAPITALIZE_NONE
+            self.tf.clear_button_mode = 'while_editing'
+            self.tf.return_key_type = ui.RETURN_SEARCH
+        except Exception:
+            pass
+        self.box.add_subview(self.tf)
+        self.btn = ui.Button(title='검색', font=('<System-Bold>', 18), background_color='#34c759', tint_color='black', corner_radius=10)
+        self.btn.action = self._do_search
+        self.msg = ui.Label(text='주소, 건물, 장소 이름을 입력하고 검색하세요.\n예) 판교로 227번길, 북한산 백운대',
+                            font=('<System>', 15), text_color='#8e8e93', number_of_lines=0, alignment=ui.ALIGN_CENTER)
+        self.scroll = ui.ScrollView(background_color='white')
+        self.scroll.hidden = True
+        for v in (self.box, self.btn, self.msg, self.scroll):
+            self.add_subview(v)
+        self.left_button_items = [ui.ButtonItem(title='닫기', action=self._close)]
+
+    def layout(self):
+        w, h = self.width, self.height
+        pad = 16
+        bw = 84
+        self.box.frame = (pad, 12, w - 3 * pad - bw, 48)
+        self.tf.frame = (10, 0, self.box.width - 20, 48)
+        self.btn.frame = (w - pad - bw, 12, bw, 48)
+        self.msg.frame = (pad, 84, w - 2 * pad, 80)
+        self.scroll.frame = (0, 72, w, max(0, h - 72))
+        self._layout_rows()
+
+    def _layout_rows(self):
+        w, pad = self.width, 16
+        for i, (row, t, p, z, b, ln) in enumerate(getattr(self, '_rows', [])):
+            row.frame = (0, i * self.ROW_H, w, self.ROW_H)
+            t.frame = (pad, 8, w - pad - 100, 46)
+            p.frame = (pad, 56, w - pad - 100, 22)
+            z.frame = (pad, 80, w - pad - 100, 22)
+            b.frame = (w - pad - 72, 14, 72, 40)
+            ln.frame = (pad, self.ROW_H - 1, w - 2 * pad, 1)
+        self.scroll.content_size = (w, len(getattr(self, '_rows', [])) * self.ROW_H + 20)
+
+    def _clear_rows(self):
+        for r in getattr(self, '_rows', []):
+            try:
+                self.scroll.remove_subview(r[0])
+            except Exception:
+                pass
+        self._rows = []
+
+    def _render(self):
+        self._clear_rows()
+        for i, r in enumerate(self.results):
+            row = ui.View(background_color='white')
+            t = ui.Label(text=r['title'], font=('<System-Bold>', 17), text_color='black', number_of_lines=2)
+            p = ui.Label(text=('지번 ' + r['parcel']) if r['parcel'] else '', font=('<System>', 14), text_color='#8e8e93', number_of_lines=1)
+            z = ui.Label(text=('우편번호 ' + r['zip']) if r['zip'] else '', font=('<System>', 14), text_color='#8e8e93', number_of_lines=1)
+            b = ui.Button(title='선택', font=('<System-Bold>', 16), background_color='#e8f8ec', tint_color='#1c8c3a', corner_radius=6)
+            b.name = str(i)
+            b.action = self._pick
+            ln = ui.View(background_color='#e5e5ea')
+            for v in (t, p, z, b, ln):
+                row.add_subview(v)
+            self.scroll.add_subview(row)
+            self._rows.append((row, t, p, z, b, ln))
+        self.scroll.hidden = not self.results
+        self.msg.hidden = bool(self.results)
+        self._layout_rows()
+
+    def _set_msg(self, text):
+        self._clear_rows()
+        self.results = []
+        self.scroll.hidden = True
+        self.msg.hidden = False
+        self.msg.text = text
+
+    def _do_search(self, sender=None):
+        q = (self.tf.text or '').strip()
+        if len(q) < 2:
+            self._set_msg('검색어를 두 글자 이상 입력해 주세요.')
+            return
+        try:
+            self.tf.end_editing()
+        except Exception:
+            pass
+        try:
+            console.show_activity()
+        except Exception:
+            pass
+        res, err = [], None
+        try:
+            res = search_places(q)
+        except RuntimeError:
+            err = '인터넷에 연결할 수 없어 검색하지 못했어요.\n연결을 확인한 뒤 다시 시도해 주세요.'
+        except Exception as e:
+            err = '검색 중 오류가 났어요.'
+            dlog("위치 검색 오류: %s" % e)
+        finally:
+            try:
+                console.hide_activity()
+            except Exception:
+                pass
+        if err:
+            self._set_msg(err)
+        elif not res:
+            self._set_msg('검색 결과가 없어요.\n다른 주소나 이름으로 검색해 보세요.')
+        else:
+            self.results = res
+            self._render()
+
+    def _pick(self, sender):
+        try:
+            self.choice = self.results[int(sender.name)]
+        except Exception:
+            self.choice = None
+        self.close()
+
+    def _close(self, sender):
+        self.close()
+
+    def textfield_should_return(self, textfield):
+        self._do_search()
+        return True
+
+    @classmethod
+    def ask(cls):
+        v = cls()
+        v.present('sheet')
+        try:
+            v.tf.begin_editing()
+        except Exception:
+            pass
+        v.wait_modal()
+        return v.choice
+
+
+class SettingsSheet(ui.View):
+    """설정 입력 시트: 라벨과 입력 글자를 같은 크기로 하고, 입력칸에 테두리를 둔다."""
+    FS = 20                         # 라벨·입력 글자 크기 (동일하게)
+
+    def __init__(self, vworld_key, dev_text):
+        super().__init__()
+        self.name = '설정'
+        self.background_color = '#f2f2f7'
+        self.result = None
+        self.hdr = ui.Label(text='앱 설정', font=('<System>', 15), text_color='#6d6d72')
+        self.card = ui.View(background_color='white', corner_radius=10)
+        self.lb_key = ui.Label(text='VWorld 키', font=('<System>', self.FS), text_color='black')
+        self.lb_dev = ui.Label(text='경로이탈 기준(m)', font=('<System>', self.FS), text_color='black')
+        self.box_key, self.tf_key = self._field(vworld_key, '발급받은 인증키', ascii_kb=True)
+        self.box_dev, self.tf_dev = self._field(dev_text, '기본 20', number_kb=True)
+        self.foot = ui.Label(text='경로이탈 기준: GPX 경로에서 이 거리(m)보다 멀어지면 경고합니다 (기본 20).\nVWorld 키는 앱을 다시 실행하면 적용됩니다.',
+                             font=('<System>', 14), text_color='#6d6d72', number_of_lines=0)
+        for v in (self.hdr, self.card, self.foot):
+            self.add_subview(v)
+        for v in (self.lb_key, self.lb_dev, self.box_key, self.box_dev):
+            self.card.add_subview(v)
+        self.left_button_items = [ui.ButtonItem(title='취소', action=self._cancel)]
+        self.right_button_items = [ui.ButtonItem(title='저장', action=self._save)]
+
+    def _field(self, text, placeholder, ascii_kb=False, number_kb=False):
+        box = ui.View(background_color='white', corner_radius=8, border_width=1.5, border_color='#8e8e93')   # 입력칸 테두리
+        tf = ui.TextField(text=text or '', placeholder=placeholder, font=('<System>', self.FS), text_color='black')
+        tf.bordered = False
+        tf.delegate = self
+        try:
+            tf.autocorrection_type = False
+            tf.spellchecking_type = False
+            tf.autocapitalization_type = ui.AUTOCAPITALIZE_NONE
+            tf.clear_button_mode = 'while_editing'
+            if number_kb:
+                tf.keyboard_type = ui.KEYBOARD_DECIMAL_PAD
+            elif ascii_kb:
+                tf.keyboard_type = ui.KEYBOARD_ASCII
+        except Exception:
+            pass
+        box.add_subview(tf)
+        return box, tf
+
+    def layout(self):
+        w = self.width
+        pad = 16
+        row_h = 100
+        self.hdr.frame = (pad + 4, 12, w - 2 * pad, 24)
+        self.card.frame = (pad, 40, w - 2 * pad, row_h * 2)
+        cw = self.card.width
+        for i, (lb, box) in enumerate(((self.lb_key, self.box_key), (self.lb_dev, self.box_dev))):
+            y = i * row_h
+            lb.frame = (14, y + 10, cw - 28, 26)                 # 라벨은 윗줄, 입력칸은 아랫줄 (긴 키도 잘 보이게)
+            box.frame = (10, y + 42, cw - 20, 46)
+            box.subviews[0].frame = (10, 0, box.width - 20, box.height)
+        self.foot.frame = (pad + 4, 40 + row_h * 2 + 10, w - 2 * pad - 8, 70)
+
+    def textfield_should_return(self, textfield):
+        if textfield is self.tf_key or textfield.placeholder == self.tf_key.placeholder:
+            self.tf_dev.begin_editing()
+        else:
+            textfield.end_editing()
+        return True
+
+    def _save(self, sender):
+        self.result = {'vworld_key': self.tf_key.text or '', 'deviation_m': self.tf_dev.text or ''}
+        self.close()
+
+    def _cancel(self, sender):
+        self.close()
+
+    @classmethod
+    def ask(cls, vworld_key, dev_text):
+        v = cls(vworld_key, dev_text)
+        v.present('sheet')
+        v.wait_modal()
+        return v.result
+
+
 class TrekApp(ui.View):
     def __init__(self):
         global app_instance
@@ -3893,7 +4354,7 @@ class TrekApp(ui.View):
         self.btn_reset = None           # '초기화' 버튼 (시뮬레이션 중 비활성화)
         
         for title, action in (('로드', self.on_gpx),
-                              ('초기화', self.on_reset), ('시뮬', self.on_sim), ('잠금', self.on_toggle_lock)):
+                              ('리셋', self.on_reset), ('시뮬', self.on_sim), ('잠금', self.on_toggle_lock)):
             b = ui.Button(title=title, font=('<System>', 19), tint_color='#0a84ff')
             b.action = action
             self.top_bar.add_subview(b)
@@ -3934,6 +4395,17 @@ class TrekApp(ui.View):
 
         self.btn_main = self._button('● 시작', '#30d158', self.on_main)
         self.btn_stop = self._button('■ 종료·저장', '#ff453a', self.on_stop)
+        self.btn_search = ui.Button(tint_color='#0a84ff')                    # 위치 검색: 종료·저장과 설정 사이, 설정 아이콘과 같은 높이·색의 돋보기
+        try:
+            self.btn_search.image = make_search_icon(24, '#0a84ff', 2.8)
+        except Exception:
+            self.btn_search.title = '\U0001F50D'
+            self.btn_search.font = ('<System>', 36)
+        self.btn_search.action = self.on_search
+        self.add_subview(self.btn_search)
+        self.btn_settings = ui.Button(title='\u2699\ufe0e', font=('<System>', 40), tint_color='#0a84ff')    # 설정: 종료·저장 오른쪽의 큰 아이콘
+        self.btn_settings.action = self.on_settings
+        self.add_subview(self.btn_settings)
         self.refresh_buttons()
 
         self.lock_view = ui.View(background_color=(0, 0, 0, 0.50))
@@ -3962,13 +4434,85 @@ class TrekApp(ui.View):
         net_str = '온라인' if self.is_online else '오프라인'
         self.title_label.text = '트레커[%s]%s' % (net_str, self.prefetch_text)
 
+    def on_search(self, sender):
+        """지도 위치 검색: 인터넷으로 주소·장소를 검색하고, 고른 위치로 지도를 옮긴다."""
+        try:
+            ch = SearchSheet.ask()
+        except Exception as ex:
+            dlog("위치 검색 창 오류: %s" % ex)
+            self.show_status_msg('위치 검색 창을 열지 못했어요')
+            return
+        if not ch:
+            return
+        try:
+            self.web.evaluate_javascript('goToPlace(%.6f, %.6f, %s);' % (ch['lat'], ch['lon'], json.dumps(ch['title'])))
+            self.show_status_msg('검색한 위치로 이동했어요')
+        except Exception as ex:
+            dlog("검색 위치 이동 오류: %s" % ex)
+
+    def on_settings(self, sender):
+        """설정: VWorld 키, 경로 이탈 기준(m). trek_config.json(trekker.py와 같은 폴더)에 저장한다."""
+        global DEVIATION_M, VWORLD_KEY
+        try:
+            res = SettingsSheet.ask(VWORLD_KEY, '%g' % DEVIATION_M)
+        except Exception as ex:
+            dlog("설정 창 오류: %s" % ex)
+            try:                                    # 직접 만든 입력창이 열리지 않으면 기본 입력창으로 대신 엶
+                res = dialogs.form_dialog(title='설정', sections=[('앱 설정', [
+                    {'type': 'text', 'key': 'vworld_key', 'title': 'VWorld 키', 'value': VWORLD_KEY,
+                     'autocorrection': False, 'autocapitalization': False},
+                    {'type': 'number', 'key': 'deviation_m', 'title': '경로이탈 기준(m)', 'value': '%g' % DEVIATION_M}], None)])
+            except Exception:
+                res = None
+        if not res:
+            return
+        try:
+            raw = str(res.get('deviation_m') or '').strip().replace(',', '.')
+            try:
+                dev = float(raw)
+            except ValueError:
+                dev = None
+            bad_dev = dev is None or not (1.0 <= dev <= 1000.0)
+            if bad_dev:
+                dev = DEVIATION_M
+            key = ''.join(str(res.get('vworld_key') or '').split()).strip('"\'\u201c\u201d\u2018\u2019')
+            key_changed = (key != VWORLD_KEY)
+            base = dict(CONFIG) if isinstance(CONFIG, dict) else {}
+            for k in list(base.keys()):                 # 같은 뜻의 다른 이름(대소문자 등)은 정리
+                if str(k).strip().lower().replace('-', '_') in ('vworld_key', 'vworldkey', 'vworld', 'vworld_api_key', 'vworld_apikey'):
+                    del base[k]
+            base['vworld_key'] = key
+            base['deviation_m'] = dev
+            tmp = CONFIG_PATH + '.tmp'
+            with open(tmp, 'w', encoding='utf-8') as f:
+                json.dump(base, f, ensure_ascii=False, indent=2)
+            os.replace(tmp, CONFIG_PATH)
+            CONFIG.clear()
+            CONFIG.update(base)
+            DEVIATION_M = dev
+            VWORLD_KEY = key
+            self.dev_ts = 0.0                           # 새 기준으로 바로 다시 검사
+            if bad_dev:
+                self.show_status_msg('경로이탈 기준은 1~1000 사이 숫자로 입력해 주세요 (이전 값 유지)')
+            elif key_changed:
+                self.show_status_msg('설정 저장됨 (VWorld 키는 재실행 후 적용)')
+            else:
+                self.show_status_msg('설정이 저장되었습니다')
+        except Exception as e:
+            dlog("설정 저장 실패: %s" % e)
+            self.show_status_msg('설정 저장 실패')
+
     def on_toggle_lock(self, sender):
         self.is_locked = not self.is_locked
         self.lock_view.hidden = not self.is_locked
         self.set_cone_locked(self.is_locked)
 
         if self.is_locked:
-            for b in self.menu_buttons + [self.btn_close]:
+            try:
+                self.web.evaluate_javascript('closeCompactOnLock();')      # 간략 고도 상세보기는 잠그면 보이지 않게 닫음
+            except Exception:
+                pass
+            for b in self.menu_buttons + [self.btn_close, self.btn_search, self.btn_settings]:
                 b.enabled = False
             self.remove_subview(self.lock_view)
             self.add_subview(self.lock_view)
@@ -3979,14 +4523,24 @@ class TrekApp(ui.View):
             self.unlock_ui()
             self.status.text = '잠금이 해제되었습니다'
 
+    def lite(self):
+        """가벼운 모드: 잠금 중이거나 경로 기록 중이면 부가 기능(방위 바·날씨·고도/주소 조회·네트워크 점검·이탈 경고·미리받기)을 멈춘다.
+        기록과 지도 갱신, 진행 방향 위로의 지도 회전은 그대로 한다."""
+        return bool(self.is_locked or self.T.state == 'recording')
+
     def unlock_ui(self):
-        for b in self.menu_buttons + [self.btn_close]:
+        for b in self.menu_buttons + [self.btn_close, self.btn_search, self.btn_settings]:
             b.enabled = True
         self.btn_lock.title = '잠금'
         self.is_locked = False
         self.lock_view.hidden = True
         self.set_cone_locked(False)
         self.refresh_buttons()          # 시뮬레이션 중이면 로드/초기화는 계속 비활성
+        self.on_unlocked()
+
+    def _after_stop_catch_up(self):
+        if self.closed or self.T.state != 'idle' or self.is_locked:
+            return
         self.on_unlocked()
 
     def on_unlocked(self):
@@ -4098,7 +4652,7 @@ class TrekApp(ui.View):
                 self.ensure_server()
                 self.tile_retry_at = 0.0
             last_loop = now
-            if self.is_locked:          # 잠금 중에는 인터넷 점검 일시 정지 (로컬 지도 서버만 가끔 확인)
+            if self.lite():             # 잠금 중에는 인터넷 점검 일시 정지 (로컬 지도 서버만 가끔 확인)
                 lock_n += 1
                 if lock_n % 10 == 0:
                     self.ensure_server()
@@ -4111,6 +4665,7 @@ class TrekApp(ui.View):
             except Exception:
                 status = False
             
+            NET_STATE['online'] = status
             if self.is_online != status:
                 self.is_online = status
                 if status:
@@ -4242,9 +4797,12 @@ class TrekApp(ui.View):
         self.web.frame = (m, y, w - 2 * m, by - 32 - gap - y)
         self.compass_bar.frame = (m, y, w - 2 * m, cb_h)
         
-        bw = (w - 2 * m - gap) / 2
+        set_w = btn_h                                            # 검색·설정 아이콘 버튼은 같은 크기의 정사각형
+        bw = (w - 2 * m - 3 * gap - 2 * set_w) / 2
         self.btn_main.frame = (m, by, bw, btn_h)
         self.btn_stop.frame = (m + bw + gap, by, bw, btn_h)
+        self.btn_search.frame = (m + 2 * bw + 2 * gap, by, set_w, btn_h)
+        self.btn_settings.frame = (m + 2 * bw + 3 * gap + set_w, by, set_w, btn_h)
         
         lock_w = 230
         web_bottom = by - 32 - gap
@@ -4449,7 +5007,7 @@ class TrekApp(ui.View):
                 if self.prefetch_cancel:
                     why = '취소'
                     break
-                while self.is_locked and not self.prefetch_cancel and not self.closed:
+                while self.lite() and not self.prefetch_cancel and not self.closed:
                     self.prefetch_text = ' ⏸'      # 잠금 중에는 미리받기 일시 정지
                     run_on_main(self.update_title)
                     time.sleep(1.0)
@@ -4494,7 +5052,7 @@ class TrekApp(ui.View):
         T = self.T
         if T.state != 'idle':               # 기록 중/일시정지 상태면 삭제 전에 한 번 확인
             try:
-                console.alert('기록 초기화', '진행 중인 기록이 삭제돼요. 계속할까요?', '삭제')
+                console.alert('기록 리셋', '진행 중인 기록이 삭제돼요. 계속할까요?', '삭제')
             except KeyboardInterrupt:
                 return
             except Exception:
@@ -4524,7 +5082,7 @@ class TrekApp(ui.View):
             self.update_stats()             # 거리·시간·속도 표시도 바로 초기화
         except Exception:
             pass
-        self.status.text = '경로와 기록이 초기화되었습니다'
+        self.status.text = '경로와 기록이 리셋되었습니다'
     def on_main(self, sender):
         T = self.T
         if self.sim_active and T.state == 'idle':
@@ -4562,6 +5120,7 @@ class TrekApp(ui.View):
     def on_stop(self, sender):
         T = self.T
         T.stop()
+        ui.delay(self._after_stop_catch_up, 2.0)             # 기록 중 멈춰 둔 날씨·방위 바 등을 따라잡음 (잠금 해제와 같은 처리)
         self.tile_retry_at = max(self.tile_retry_at, time.time() + 30.0)     # 정지 직후 지도 회전 복귀와 겹치지 않게 타일 재요청을 미룸
         self.stop_keep_running()
         try:
@@ -4653,7 +5212,7 @@ class TrekApp(ui.View):
                     self.center_elevation = float(loc.get('altitude', 0.0))
                 plat, plon = self.T.filtered_pos(lat, lon)
 
-                if (self.T.state == 'recording' and not (self.is_locked and LOCK_PAUSE_DEVIATION)
+                if (self.T.state == 'recording' and not (self.lite() and LOCK_PAUSE_DEVIATION)
                         and self.deviation_now(plat, plon)):
                     self.status.text = '⚠️ 경고: 경로를 이탈했습니다!'
                     self.status.text_color = '#ff453a'
@@ -4716,7 +5275,7 @@ class TrekApp(ui.View):
     def maybe_fetch_weather(self, lat, lon, force=False):
         if self.sim_active and not force:
             return                      # 시뮬레이션 중에는 자동 날씨 조회 생략
-        if self.is_locked:
+        if self.lite():
             return                      # 잠금 중에는 날씨 조회 일시 정지
         now = time.time()
         if self.wx_busy:
@@ -4823,7 +5382,7 @@ class TrekApp(ui.View):
 
     def weather_maintenance(self):
         """tick(1초)마다 호출: 미적용 날씨 재적용, 화면 점검, 날씨가 오래 없을 때 사유 기록."""
-        if self.is_locked:
+        if self.lite():
             return                      # 잠금 중에는 날씨 관련 작업 일시 정지
         now = time.time()
         if self.wx_last and not self.wx_applied:
@@ -5275,7 +5834,7 @@ class TrekApp(ui.View):
         """/up 으로 들어온 최신 값만 방위 바에 반영 (빠른 회전 중 요청이 쌓이지 않도록)"""
         self.up_scheduled = False
         try:
-            if not self.is_locked:
+            if not self.lite():
                 self.compass_bar.set_dir(self.up_pending)
         except Exception:
             pass
@@ -5286,11 +5845,11 @@ class TrekApp(ui.View):
         if self.sim_active:
             return False                # 시뮬레이션은 경로를 그대로 따라가므로 이탈 검사 생략 (큰 GPX 에서 부하 큼)
         if T.state != 'recording':
-            return T.check_deviation(plat, plon, threshold=20.0)
+            return T.check_deviation(plat, plon, threshold=DEVIATION_M)
         now = time.time()
         if now - self.dev_ts >= REC_DEVIATION_SEC:
             self.dev_ts = now
-            self.dev_result = T.check_deviation(plat, plon, threshold=20.0)
+            self.dev_result = T.check_deviation(plat, plon, threshold=DEVIATION_M)
         return self.dev_result
 
     def push_map(self, lat, lon):
@@ -5431,7 +5990,8 @@ class TrekApp(ui.View):
                         self.last_sent_h = sh
                         self.last_sent_ts = time.time()
                         self.web.evaluate_javascript('setHeading(%.1f);' % sh)
-                        self.compass_bar.set_dir(sh)
+                        if not self.lite():                 # 기록 중에는 방위 바 갱신 생략 (지도 회전만 함)
+                            self.compass_bar.set_dir(sh)
                 elif not self.no_heading_warned:
                     self.no_heading_warned = True
                     self.status.text = '방향 센서를 읽을 수 없어요'
@@ -5488,7 +6048,7 @@ class TrekApp(ui.View):
             else:
                 T.add_point(lat, lon, alt, acc, speed if (speed is not None and speed >= 0) else None)
                 plat, plon = T.filtered_pos(lat, lon)
-                if (self.is_locked and LOCK_PAUSE_DEVIATION) or not self.deviation_now(plat, plon):
+                if (self.lite() and LOCK_PAUSE_DEVIATION) or not self.deviation_now(plat, plon):
                     self.status.text = '기록 중 (±%dm)' % acc
         elif T.state == 'paused':
             self.status.text = '일시정지 상태 (±%dm)' % acc
