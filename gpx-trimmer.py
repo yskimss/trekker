@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
-# Copyright 2026 Yoseopkim
+# Copyright 2026 YKIM
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -711,7 +711,7 @@ class TileLoader:
     워커는 UI를 직접 건드리지 않고 version 값만 올린다 (메인 스레드가 폴링).
     """
 
-    MAX_MEM = 100
+    MAX_MEM = 300            # 화면이 큰 아이패드에서도 보이는 타일이 밀려나지 않도록
     NUM_WORKERS = 6
     RETRY_SEC = 8.0
 
@@ -1022,7 +1022,7 @@ class TrackCanvasView(ui.View):
       경로 Path는 한 번만 만들어 두고 그릴 때 변환(CTM)만 바꿔서 이동·확대·회전이 빠르다.
     """
 
-    MAX_TILES = 100
+    MAX_TILES = 160            # 화면이 큰 아이패드에서 회전해도 여백까지 미리 그릴 수 있도록
     ATTACH_R = 15.0                 # 그리기 모드에서 경로 양끝의 '이어 그리기 원' 반지름(px): 이 원 안에서 시작/끝나면 이어진다
     OVERLAY_BG = "rgba(20, 24, 30, 0.62)"
     ROT_UNLOCK = math.radians(10)   # 이 각도 이상 비틀어야 회전 시작 (확대하다 살짝 돌아가는 것 방지)
@@ -1103,6 +1103,8 @@ class TrackCanvasView(ui.View):
         self._dial_cache = {}
 
         # 터치 상태
+        self._last_touch_t = 0.0      # 마지막 터치 이벤트 시각 (끝 이벤트가 사라진 경우를 복구하는 데 사용)
+        self._retry_count = 0
         self._touches = {}
         self._tinfo = {}              # 터치별 정보 (시작 시각, 이동 거리, 펜슬 여부, 반경)
         self._ignored = set()         # 손바닥으로 보고 무시하는 터치
@@ -1497,7 +1499,8 @@ class TrackCanvasView(ui.View):
 
     # --- 타일 갱신 타이머 (타일이 도착했을 때만 다시 그림) ---
     def _kick(self):
-        self.update_interval = 0.12
+        if self.update_interval != 0.12:
+            self.update_interval = 0.12
 
     def _compass_visible(self):
         if self._pinch and self._pinch.get("rot_on"):
@@ -1505,16 +1508,33 @@ class TrackCanvasView(ui.View):
         return time.time() < self._compass_until
 
     def update(self):
+        now = time.time()
+        # 손가락을 뗀 이벤트가 전달되지 않아도(시스템 제스처, 창 이동 등) 지도가 낡은 이미지로 멈춰 있지 않도록 복구
+        if self._interacting and now - self._last_touch_t > 0.6:
+            self._interacting = False
+            self._snap_stale = True
+            self.set_needs_display()
+        if self._touches and now - self._last_touch_t > 5.0:
+            self._finish_gesture()        # 끝나지 않은 채 남은 터치 정리
+
         v = self.loader.version
         if v != self._seen_version:
             self._seen_version = v
+            self._retry_count = 0
             self._snap_stale = True
             self.set_needs_display()
         elif (self._compass_visible() or self._compass_drawn
               or self._flash_visible() or self._flash_drawn):
             self.set_needs_display()      # 나침반·안내 문구를 보이고/숨기는 타이밍
-        elif self.loader.pending_count() == 0 and not self._interacting:
-            self.update_interval = 0.0
+        else:
+            loaded, total, failed = self._tile_stats
+            if (not self._interacting and total and loaded < total and not failed
+                    and self.loader.pending_count() == 0 and self._retry_count < 5):
+                self._retry_count += 1    # 요청이 사라진 타일이 있으면 다시 그리면서 재요청
+                self._snap_stale = True
+                self.set_needs_display()
+            elif self.loader.pending_count() == 0 and not self._interacting and not self._touches:
+                self.update_interval = 0.0
 
     # --- 터치: 이동 / 확대·회전 / 그리기 (애플 펜슬·손바닥 대응) ---
     @staticmethod
@@ -1551,6 +1571,17 @@ class TrackCanvasView(ui.View):
         x, y = touch.location.x, touch.location.y
         kind, rad = self._touch_meta(touch)
         now = time.time()
+        if self._touches and now - self._last_touch_t > 2.5:
+            # 오래 전에 끝났어야 할 터치(끝 이벤트가 오지 않음)가 남아 있으면 정리해서 새 터치를 정상 처리
+            self._touches.clear()
+            self._tinfo.clear()
+            self._ignored.clear()
+            self._multi = False
+            self._pinch = None
+            self._stroke_tid = None
+            self._live = []
+            self._interacting = False
+        self._last_touch_t = now
         meta = {"t0": now, "len": 0.0, "pencil": kind, "r": rad, "peak": 0.0, "last_t": now}
         draws = self._draws()
 
@@ -1602,6 +1633,7 @@ class TrackCanvasView(ui.View):
 
     def touch_moved(self, touch):
         tid = touch.touch_id
+        self._last_touch_t = time.time()
         if tid in self._ignored or tid not in self._touches:
             return
         x, y = touch.location.x, touch.location.y
@@ -1635,12 +1667,14 @@ class TrackCanvasView(ui.View):
                     self._live_path.line_to(x, y)       # 전체를 다시 만들지 않고 이어 붙임
                     self._live_path_n += 1
                 self._interacting = True   # 그리는 동안은 타일이 도착해도 지도 이미지를 다시 만들지 않음 (끊김 방지)
+                self._kick()
                 self.set_needs_display()
         else:
             self._pan(x - ox, y - oy)
 
     def _end_touch(self, touch, cancelled):
         tid = touch.touch_id
+        self._last_touch_t = time.time()
         if tid in self._ignored:
             self._ignored.discard(tid)    # 무시하던 터치(손바닥)가 끝남
             return
@@ -1714,6 +1748,7 @@ class TrackCanvasView(ui.View):
         self._clamp_view()
         self._auto_fit = False
         self._interacting = True
+        self._kick()
         self.set_needs_display()
 
     def _begin_pinch(self):
@@ -1762,6 +1797,7 @@ class TrackCanvasView(ui.View):
         self._clamp_view()
         self._auto_fit = False
         self._interacting = True
+        self._kick()
         self.set_needs_display()
 
     def _commit_stroke(self, pts):
@@ -2694,9 +2730,11 @@ class TrackCanvasView(ui.View):
         ui.set_color("#1D2630")
         ui.fill_rect(0, 0, w, h)
 
+        # 터치가 0.6초 넘게 없으면(끝 이벤트가 사라진 경우 포함) 이동 중이 아닌 것으로 보고 지도 이미지를 새로 만든다
+        interacting = self._interacting and (time.time() - self._last_touch_t) < 0.6
         snap = self._snap
         if self._no_ctx or snap is None or (
-            not self._interacting and (self._snap_stale or self._snap_changed(snap))
+            not interacting and (self._snap_stale or self._snap_changed(snap))
         ):
             self._render_snapshot()   # 이동·회전이 끝났거나 타일이 도착했을 때만 다시 만든다
             snap = self._snap
@@ -3234,7 +3272,7 @@ class GPXTrimmerView(ui.View):
         self.reset_btn.tint_color = "#FF3B30"
         self.reset_btn.border_color = "#FF3B30"
         self.reset_btn.border_width = 1.5
-        self.load_btn = self._make_button("불러오기", self.load_gpx, "#007AFF", 14)
+        self.load_btn = self._make_button("로드", self.load_gpx, "#007AFF", 14)
         self.search_btn = ui.Button()
         self.search_btn.background_color = "#FFFFFF"
         self.search_btn.border_color = "#007AFF"
@@ -3313,7 +3351,7 @@ class GPXTrimmerView(ui.View):
         self.rev_switch.action = self.on_reverse_toggle
         self.add_subview(self.rev_switch)
 
-        self.save_btn = self._make_button("저장 (위치 선택)", self.save_gpx, "#28A745", 16)
+        self.save_btn = self._make_button("저장", self.save_gpx, "#28A745", 14)   # 맨 위 줄: 리셋·로드 옆
 
     def _set_loaded(self, loaded):
         """파일을 불러오기 전에는 조작할 수 없게 막는다"""
@@ -3333,19 +3371,18 @@ class GPXTrimmerView(ui.View):
         bottom = 14
 
         # 컨트롤 카드 높이 계산 (아래에서부터 쌓음)
-        save_h = 46
-        save_y = H - bottom - save_h
         panel_h = self._panel_h
-        panel_y = save_y - 8 - panel_h
+        panel_y = H - bottom - panel_h
         legend_h = 20
         legend_y = panel_y - 4 - legend_h
 
         # 상단 헤더
         y = 8
-        self.reset_btn.frame = (pad, y, 52, 40)
-        self.load_btn.frame = (pad + 58, y, 84, 40)
-        self.search_btn.frame = (pad + 148, y, 44, 40)
-        self.file_lbl.frame = (pad + 198, y, w - 198, 40)
+        self.reset_btn.frame = (pad, y, 48, 40)
+        self.load_btn.frame = (pad + 53, y, 48, 40)
+        self.save_btn.frame = (pad + 106, y, 48, 40)
+        self.search_btn.frame = (pad + 159, y, 44, 40)
+        self.file_lbl.frame = (pad + 209, y, w - 209, 40)
         self.file_btn.frame = self.file_lbl.frame
         y += 46
 
@@ -3381,7 +3418,6 @@ class GPXTrimmerView(ui.View):
             field.frame = (ix + iw - field_w, cy + 3, field_w, 28)
             cy += row_h
 
-        self.save_btn.frame = (pad, save_y, w, save_h)
 
     # --- 인덱스/요약 ---
     def _get_indices(self):
